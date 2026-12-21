@@ -1,0 +1,10 @@
+Fresh compilations by namespace: {'Erdos672': 1, 'JSP546': 231, 'OAI': 810}
+dawncx0825/JSP-000546 was pinned at 42df82f64f7d85cf791057d154f135521ba10885
+openai/math was pinned at d8a83e95f2784780115951f4e26343f0de305676
+Toolchain: leanprover/lean4:v4.34.1
+Formal Conjectures module: 2be5d546cc52bad9d07c0888516a9e3f1f312404da682988cc599e2a0804b3f6
+'JSP546.erdos_672' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos672Comparison.fixed_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos672Comparison.negative_answer_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos672Comparison.negative_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+No build errors or placeholder warnings remain in the final per-module logs.

@@ -26,3 +26,29 @@ lake env lean -DwarningAsError=true Checks/Comparison.lean
 ```
 
 The two files print the axioms of their results. Each list contains just `propext`, `Classical.choice` and `Quot.sound`. The two independent proof projects are unnecessary for these equivalence checks.
+
+## Applying the indexed theorem to the imported question
+
+[Answer.lean](Answer.lean) imports the indexed theorem and applies the equivalence to it. Its conclusion is
+
+```lean
+¬ (type_of% Erdos672.erdos_672)
+```
+
+This is the negative answer to the question in the [unchanged upstream file](https://github.com/google-deepmind/formal-conjectures/blob/280e5a84ca27025aa43f8cc96d3ff972b7f4a3d6/FormalConjectures/ErdosProblems/672.lean). The development by [dawncx0825](https://github.com/dawncx0825/JSP-000546/tree/42df82f64f7d85cf791057d154f135521ba10885) supplies the number theory. It credits the [OpenAI/math project](https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean) and Michael Piscitelli’s four-squares proof. See its [provenance notes](https://github.com/dawncx0825/JSP-000546/blob/42df82f64f7d85cf791057d154f135521ba10885/lean/BUILD.md#provenance) and its own [finite-set derivation](https://github.com/dawncx0825/JSP-000546/blob/42df82f64f7d85cf791057d154f135521ba10885/checks/Answer.lean).
+
+An independent source build on 21 December 2026 checked 232 local Lean files and 810 locked OpenAI files with Lean 4.34.1. All nine dependency revisions matched the versions used for Formal Conjectures. The final [audit](audit-672.txt) reports the ordinary three axioms for both the original theorem and the answer to the imported question. This was a build from source with cached mathlib dependencies. The award submission and any registry review are separate processes.
+
+To reproduce the last step, first follow the [upstream build instructions](https://github.com/dawncx0825/JSP-000546/blob/42df82f64f7d85cf791057d154f135521ba10885/lean/BUILD.md) at the pinned revision. Set `JSP` to the absolute path of that checkout’s `lean` directory. From the root of this branch, after the commands above, run
+
+```sh
+export JSP
+lake env bash -eu -c '
+  out=$(mktemp -d)
+  lean -DwarningAsError=true -R Checks -o "$out/Comparison.olean" Checks/Comparison.lean
+  export LEAN_PATH="$out:$JSP/.lake/build/lib/lean:$LEAN_PATH"
+  lean -DwarningAsError=true Checks/Answer.lean
+'
+```
+
+OpenAI Codex assisted with the comparisons and independent build.
